@@ -9,6 +9,12 @@ Godot 4.7, GDScript. Full design notes are in [GAME_DESIGN.md](GAME_DESIGN.md).
 Every push to `main` exports the Web preset and publishes it to GitHub Pages
 (`.github/workflows/pages.yml`), so the link always has the latest version.
 
+**In Discord:** the same build runs as a Discord Activity (app *Jetdelve*, ID `1577614661224759399`).
+In the Developer Portal the root URL mapping points `/` to `moranmoa.github.io/jetdelve`. The Web
+preset's `head_include` loads `web/discord-sdk.js` (Discord's Embedded App SDK 2.5.0, bundled into
+one file) only when Discord opens the page, and tells Discord the game is ready. The app icon is
+`discord/app_icon_1024.png`.
+
 ## Run it
 Open the folder in Godot 4.7 and press **F5**. You can also run it from a terminal in the project
 folder. The commands below use `godot` for the Godot executable; replace it with your own path
