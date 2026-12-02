@@ -1,0 +1,30 @@
+# Hosts the web build at http://localhost:8193, the tester survey at /feedback/
+# and saves every survey answer as a JSON file in ./reviews
+#   docker compose up -d      (start)
+#   docker compose down       (stop)
+# build/web is mounted live: re-export the Web preset and refresh the browser, no rebuild needed.
+services:
+  jetdelve-web:
+    image: nginx:1.27-alpine
+    container_name: jetdelve-web
+    ports:
+      - "8193:80"
+    volumes:
+      - ./build/web:/usr/share/nginx/html:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docker/feedback:/srv/feedback:ro
+      - ./assets:/srv/assets:ro
+    depends_on:
+      - jetdelve-feedback
+    restart: unless-stopped
+
+  jetdelve-feedback:
+    image: python:3.12-alpine
+    container_name: jetdelve-feedback
+    command: ["python", "-u", "/app/server.py"]
+    environment:
+      REVIEWS_DIR: /reviews
+    volumes:
+      - ./docker/feedback_api:/app:ro
+      - ./reviews:/reviews
+    restart: unless-stopped

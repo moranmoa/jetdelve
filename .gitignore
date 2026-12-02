@@ -1,0 +1,8 @@
+.godot/
+*.tmp
+__pycache__/
+build/
+# tester answers contain emails and nicknames; keep them local
+reviews/*
+!reviews/.gdignore
+override.cfg

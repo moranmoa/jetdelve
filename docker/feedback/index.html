@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jetdelve Feedback</title>
+<link rel="icon" href="assets/icons/core.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12152a; --panel: #1b2040; --panel2: #252b52; --border: #3d4688;
+    --accent: #f0b840; --cyan: #2fd5e0; --text: #e8e6f0; --dim: #8a8cab;
+    --good: #6ee06a; --bad: #ff5a6a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 "Rubik", system-ui, sans-serif;
+    background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .logo { font: 700 40px/1 "Pixelify Sans", monospace; color: var(--accent); text-shadow: 3px 3px 0 #6a2a10; letter-spacing: 2px; }
+  .sub { font: 500 18px "Pixelify Sans", monospace; color: var(--cyan); }
+  .spacer { flex: 1; }
+  .lang button { background: var(--panel2); color: var(--text); border: 2px solid var(--border); padding: 6px 12px; font: 600 14px "Rubik"; cursor: pointer; }
+  .lang button.on { border-color: var(--accent); color: var(--accent); }
+  .intro { color: var(--dim); margin: 6px 0 18px; }
+  .intro a { color: var(--cyan); }
+  .runbox { background: #10302a; border: 2px solid var(--good); padding: 10px 14px; margin-bottom: 18px; }
+  .runbox b { color: var(--good); }
+  section { background: var(--panel); border: 2px solid var(--border); padding: 16px 18px; margin-bottom: 18px; box-shadow: 4px 4px 0 rgba(0,0,0,.35); }
+  section > h2 { font: 700 22px "Pixelify Sans", monospace; color: var(--accent); margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  section > h2 .num { background: var(--accent); color: var(--bg); font-size: 16px; padding: 0 8px; }
+  section > .hint { color: var(--dim); margin: 0 0 12px; font-size: 14px; }
+  .q { margin: 14px 0; }
+  .q > label, .q > .label { display: block; font-weight: 500; margin-bottom: 6px; }
+  .q .req { color: var(--bad); }
+  input[type=text], input[type=email], textarea, select {
+    width: 100%; background: #0c0e1c; color: var(--text); border: 2px solid var(--border);
+    padding: 8px 10px; font: 15px "Rubik", sans-serif; border-radius: 0;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--cyan); }
+  textarea { min-height: 80px; resize: vertical; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--panel2); border: 2px solid var(--border); color: var(--text); padding: 5px 11px; cursor: pointer; font: 14px "Rubik"; user-select: none; }
+  .chip:hover { border-color: #8a90d0; }
+  .chip.on { border-color: var(--accent); color: var(--accent); background: #2a2410; }
+  .stars { display: inline-flex; gap: 2px; direction: ltr; }
+  .stars button { background: none; border: none; font-size: 26px; line-height: 1; cursor: pointer; color: #3a3f6a; padding: 0 2px; }
+  .stars button.on { color: var(--accent); text-shadow: 0 0 6px rgba(240,184,64,.5); }
+  .stars .clear { font-size: 13px; color: var(--dim); margin-inline-start: 6px; }
+  .nps { display: flex; gap: 4px; flex-wrap: wrap; direction: ltr; }
+  .nps button { width: 38px; height: 34px; background: var(--panel2); border: 2px solid var(--border); color: var(--text); cursor: pointer; font: 600 14px "Rubik"; }
+  .nps button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .nps-legend { display: flex; justify-content: space-between; color: var(--dim); font-size: 12px; direction: ltr; max-width: 460px; }
+  .cards { display: grid; gap: 12px; }
+  .card { background: #151933; border: 2px solid var(--border); padding: 12px 14px; }
+  .card.cur { border-color: var(--good); }
+  .card-head { display: flex; align-items: center; gap: 12px; }
+  .card-head img { width: 48px; height: 48px; image-rendering: pixelated; }
+  .card-head h3 { margin: 0; font: 700 18px "Pixelify Sans", monospace; }
+  .card-head .meta { color: var(--dim); font-size: 13px; }
+  .badge { font-size: 12px; padding: 1px 6px; border: 1px solid var(--good); color: var(--good); margin-inline-start: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .item { display: flex; align-items: center; gap: 10px; background: #151933; border: 2px solid var(--border); padding: 8px 10px; }
+  .item.used { border-color: var(--good); }
+  .item img { width: 32px; height: 32px; image-rendering: pixelated; flex: none; }
+  .item .name { font-weight: 500; font-size: 14px; }
+  .item .stars button { font-size: 20px; }
+  .item .skip { font-size: 12px; color: var(--dim); cursor: pointer; background: none; border: none; text-decoration: underline; padding: 0; }
+  .item .skip.on { color: var(--bad); }
+  .rows .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #2c3260; }
+  .rows .row:last-child { border-bottom: none; }
+  .rows .row .d { color: var(--dim); font-size: 13px; }
+  .honey { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .submit { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn { background: var(--accent); color: #1b1408; border: none; padding: 12px 26px; font: 700 20px "Pixelify Sans", monospace; cursor: pointer; box-shadow: 4px 4px 0 #6a2a10; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .btn.ghost { background: var(--panel2); color: var(--text); box-shadow: 4px 4px 0 rgba(0,0,0,.4); border: 2px solid var(--border); font-size: 16px; }
+  .msg { font-weight: 500; }
+  .msg.err { color: var(--bad); }
+  .msg.ok { color: var(--good); }
+  .thanks { text-align: center; padding: 40px 16px; }
+  .thanks .logo { font-size: 34px; }
+  .thanks p { color: var(--dim); }
+  .saved { color: var(--dim); font-size: 12px; }
+  [dir=rtl] .stars, [dir=rtl] .nps { direction: ltr; }
+  @media (max-width: 560px) {
+    .logo { font-size: 30px; }
+    .rows .row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+// ------------------------------------------------------------------ data
+const ICON = n => `assets/icons/${n}.png`;
+const STAGES = [
+  { id: "verdant", icon: "stage_1", en: "Verdant Rim", he: "שפת הירוק", boss_en: "Hollow Moth", boss_he: "העש החלול" },
+  { id: "glowshroom", icon: "stage_2", en: "Glowshroom Hollows", he: "מערות הפטריות הזוהרות", boss_en: "Mycelord", boss_he: "אדון התפטיר" },
+  { id: "cinder", icon: "stage_3", en: "Cinder Depths", he: "מעמקי הגחלים", boss_en: "Magma Heart", boss_he: "לב המאגמה" },
+];
+const WEAPONS = [
+  ["blaster", "Rivet Blaster", "רובה מסמרות"], ["boomer_pick", "Boomer Pick", "מכוש בומרנג"],
+  ["orbit_drills", "Orbit Drills", "מקדחים מסתובבים"], ["tumble_bombs", "Tumble Bombs", "פצצות מתגלגלות"],
+  ["storm_rod", "Storm Rod", "מטה הסערה"], ["prism_laser", "Prism Laser", "לייזר פריזמה"],
+  ["ember_trail", "Ember Trail", "שובל גחלים"], ["pulse_core", "Pulse Core", "ליבת פולס"],
+];
+const PASSIVES = [
+  ["iron_heart", "Iron Heart", "לב ברזל"], ["spring_boots", "Spring Boots", "מגפי קפיץ"],
+  ["fuel_cell", "Fuel Cell", "תא דלק"], ["power_core", "Power Core", "ליבת כוח"],
+  ["magnet_coil", "Magnet Coil", "סליל מגנט"], ["overclock_chip", "Overclock Chip", "שבב האצה"],
+  ["wide_lens", "Wide Lens", "עדשה רחבה"], ["plated_armor", "Plated Armor", "שריון לוחות"],
+  ["lucky_clover", "Lucky Clover", "תלתן מזל"], ["scholar_lens", "Scholar Lens", "עדשת חוכמה"],
+  ["duplicator", "Duplicator", "משכפל"], ["regen_moss", "Regen Moss", "טחב התחדשות"],
+];
+const MECHANICS = [
+  ["jetpack", "Jetpack flying", "טיסה בג'טפק", "Hold jump in the air", "החזקת קפיצה באוויר"],
+  ["movement", "Running & jumping", "ריצה וקפיצה", "", ""],
+  ["digging", "Digging tiles", "חפירה", "Left mouse", "עכבר שמאלי"],
+  ["building", "Placing blocks", "הנחת בלוקים", "Right mouse", "עכבר ימני"],
+  ["controls", "Controls overall", "השליטה באופן כללי", "", ""],
+  ["readability", "Seeing enemies & bullets", "לראות אויבים ויריות", "Is the action easy to read?", "האם קל להבין מה קורה?"],
+  ["darkness", "Underground darkness / lighting", "חושך ותאורה מתחת לאדמה", "", ""],
+  ["levelups", "Level-up choices", "בחירות בעליית רמה", "", ""],
+  ["chests", "Elites & treasure chests", "אויבי עילית ותיבות אוצר", "", ""],
+  ["visuals", "Pixel art & visuals", "גרפיקה ופיקסל-ארט", "", ""],
+  ["music", "Music", "מוזיקה", "", ""],
+  ["sfx", "Sound effects", "אפקטים קוליים", "", ""],
+];
+const DIFF = ["way_easy", "easy", "right", "hard", "way_hard"];
+
+const T = {
+  en: {
+    title: "TESTER FEEDBACK", play: "Play the game",
+    intro: "Thanks for playing! This takes about 4 minutes. Every answer is optional except the first star rating. Skip anything you didn't try.",
+    run_title: "Your last run", run_from_game: "We filled in your last run from the game:",
+    victory: "Stage cleared", died: "Died", abandoned: "Abandoned",
+    s_you: "About you", s_overall: "Overall", s_stages: "Stages", s_weapons: "Weapons", s_items: "Items & progression",
+    s_mech: "Gameplay feel", s_open: "Tell us more",
+    nick: "Nickname (optional)", runs: "How many runs did you play?",
+    runs_opts: { "1": "1", "2-3": "2–3", "4-9": "4–9", "10+": "10+" },
+    device: "Where did you play?", device_opts: { browser: "Browser", windows: "Windows download", other: "Other" },
+    input: "Input", input_opts: { kbm: "Keyboard + mouse", gamepad: "Gamepad", touch: "Touch / trackpad" },
+    genre: "Have you played survivor games (Vampire Survivors, Brotato...)?",
+    genre_opts: { lots: "A lot", some: "A few", none: "Never" },
+    overall: "Overall rating", fun: "How fun was it?",
+    nps: "How likely are you to recommend Jetdelve to a friend?", nps_lo: "Not at all", nps_hi: "Definitely",
+    again: "Would you play another run?", again_opts: { yes: "Yes!", maybe: "Maybe", no: "No" },
+    stages_hint: "Rate only the stages you played.",
+    reached: "How far did you get?", reached_opts: { not_reached: "Didn't reach it", played: "Played it", cleared: "Beat the boss" },
+    difficulty: "Difficulty", diff_opts: { way_easy: "Way too easy", easy: "Easy", right: "Just right", hard: "Hard", way_hard: "Way too hard" },
+    stage_fun: "Fun", boss: "Boss fight", looks: "Look & atmosphere", length: "Length (8 minutes + boss)",
+    length_opts: { short: "Too short", right: "Good", long: "Too long" },
+    stage_comment: "Anything about this stage?", boss_label: "Boss",
+    weapons_hint: "Rate the weapons you used. Click \"didn't try\" for the rest.",
+    didnt_try: "didn't try", used_run: "used",
+    fav_weapon: "Favorite weapon", worst_weapon: "Weakest / least fun weapon", weapon_comment: "Weapon balance notes",
+    pick: "— pick one —",
+    fav_passive: "Favorite passive item", worst_passive: "Least useful passive item",
+    skill_tree: "Skill tree (permanent upgrades)", loadout: "Picking 3 starting items",
+    gold_pace: "How fast did you earn gold for upgrades?", gold_opts: { slow: "Too slow", right: "Good", fast: "Too fast" },
+    understood: "Did you understand what to do?", understood_opts: { yes: "Yes, right away", mostly: "Mostly", no: "I was confused" },
+    prog_comment: "Notes on items, upgrades and progression",
+    mech_hint: "Stars from 1 (bad) to 5 (great). Leave empty if you don't know.",
+    perf: "Performance", perf_opts: { smooth: "Smooth", some: "Some lag", bad: "Very laggy" },
+    best: "Best moment", worst: "Most frustrating thing", add: "What would you add or change?",
+    bugs: "Bugs you found (what happened, which stage)", contact: "Email, if we can ask you a follow-up (optional)",
+    submit: "SEND FEEDBACK", sending: "Sending...", need_overall: "Please give an overall star rating (section 2).",
+    error: "Couldn't send. Check your connection and try again.", rate: "You sent a lot of feedback recently. Try again in a few minutes.",
+    draft: "Draft saved on this device", clear_draft: "Clear form",
+    thanks_title: "THANK YOU!", thanks_text: "Your feedback was saved. It really helps make Jetdelve better.",
+    play_again: "Play again", another: "Send another response", clear: "clear",
+  },
+  he: {
+    title: "משוב בודקים", play: "לשחק במשחק",
+    intro: "תודה ששיחקת! זה לוקח בערך 4 דקות. כל השאלות לא חובה, חוץ מדירוג הכוכבים הראשון. דלג/י על מה שלא ניסית.",
+    run_title: "הריצה האחרונה שלך", run_from_game: "מילאנו את הריצה האחרונה שלך מתוך המשחק:",
+    victory: "השלב הושלם", died: "מתת", abandoned: "נעזב",
+    s_you: "עליך", s_overall: "כללי", s_stages: "שלבים", s_weapons: "נשקים", s_items: "פריטים והתקדמות",
+    s_mech: "תחושת המשחק", s_open: "ספר/י לנו עוד",
+    nick: "כינוי (לא חובה)", runs: "כמה ריצות שיחקת?",
+    runs_opts: { "1": "1", "2-3": "2–3", "4-9": "4–9", "10+": "10+" },
+    device: "איפה שיחקת?", device_opts: { browser: "בדפדפן", windows: "הורדה ל-Windows", other: "אחר" },
+    input: "שליטה", input_opts: { kbm: "מקלדת ועכבר", gamepad: "שלט", touch: "מגע / משטח מגע" },
+    genre: "שיחקת בעבר במשחקי הישרדות (Vampire Survivors, Brotato...)?",
+    genre_opts: { lots: "הרבה", some: "קצת", none: "אף פעם" },
+    overall: "דירוג כללי", fun: "כמה כיף היה?",
+    nps: "כמה סביר שתמליץ/י על Jetdelve לחבר?", nps_lo: "בכלל לא", nps_hi: "בטוח",
+    again: "היית משחק/ת עוד ריצה?", again_opts: { yes: "כן!", maybe: "אולי", no: "לא" },
+    stages_hint: "דרג/י רק שלבים ששיחקת.",
+    reached: "עד איפה הגעת?", reached_opts: { not_reached: "לא הגעתי", played: "שיחקתי", cleared: "ניצחתי את הבוס" },
+    difficulty: "רמת קושי", diff_opts: { way_easy: "קל מדי", easy: "קל", right: "בדיוק נכון", hard: "קשה", way_hard: "קשה מדי" },
+    stage_fun: "כיף", boss: "קרב הבוס", looks: "מראה ואווירה", length: "אורך (8 דקות + בוס)",
+    length_opts: { short: "קצר מדי", right: "טוב", long: "ארוך מדי" },
+    stage_comment: "משהו על השלב הזה?", boss_label: "בוס",
+    weapons_hint: "דרג/י את הנשקים שהשתמשת בהם. לחצ/י \"לא ניסיתי\" על השאר.",
+    didnt_try: "לא ניסיתי", used_run: "בשימוש",
+    fav_weapon: "הנשק האהוב", worst_weapon: "הנשק החלש / הכי פחות כיף", weapon_comment: "הערות על איזון הנשקים",
+    pick: "— בחר/י —",
+    fav_passive: "הפריט הפסיבי האהוב", worst_passive: "הפריט הפסיבי הכי פחות שימושי",
+    skill_tree: "עץ הכישורים (שדרוגים קבועים)", loadout: "בחירת 3 פריטי פתיחה",
+    gold_pace: "כמה מהר צברת זהב לשדרוגים?", gold_opts: { slow: "לאט מדי", right: "טוב", fast: "מהר מדי" },
+    understood: "הבנת מה צריך לעשות?", understood_opts: { yes: "כן, מיד", mostly: "בערך", no: "הייתי מבולבל/ת" },
+    prog_comment: "הערות על פריטים, שדרוגים והתקדמות",
+    mech_hint: "כוכבים מ-1 (גרוע) עד 5 (מעולה). השאר/י ריק אם לא יודע/ת.",
+    perf: "ביצועים", perf_opts: { smooth: "חלק", some: "קצת לאג", bad: "הרבה לאג" },
+    best: "הרגע הכי טוב", worst: "הדבר הכי מתסכל", add: "מה היית מוסיף/ה או משנה?",
+    bugs: "באגים שמצאת (מה קרה, באיזה שלב)", contact: "אימייל, אם אפשר לשאול שאלת המשך (לא חובה)",
+    submit: "שליחת משוב", sending: "שולח...", need_overall: "נא לתת דירוג כוכבים כללי (חלק 2).",
+    error: "השליחה נכשלה. בדוק/י את החיבור ונסה/י שוב.", rate: "שלחת הרבה משובים לאחרונה. נסה/י שוב בעוד כמה דקות.",
+    draft: "הטיוטה נשמרה במכשיר הזה", clear_draft: "ניקוי הטופס",
+    thanks_title: "תודה רבה!", thanks_text: "המשוב שלך נשמר. זה באמת עוזר לשפר את Jetdelve.",
+    play_again: "לשחק שוב", another: "לשלוח משוב נוסף", clear: "ניקוי",
+  },
+};
+
+// ------------------------------------------------------------------ state
+const DRAFT_KEY = "jetdelve_feedback_draft_v1";
+const params = new URLSearchParams(location.search);
+let lang = localStorage.getItem("jetdelve_lang") || (params.get("lang") || ((navigator.language || "").startsWith("he") ? "he" : "en"));
+let S = loadDraft() || freshState();
+let sent = false;
+const startedAt = Date.now();
+
+function freshState() {
+  const s = { player: {}, overall: {}, stages: {}, weapons: {}, weapon: {}, passive: {}, progression: {}, mechanics: {}, open: {}, contact: "" };
+  STAGES.forEach(st => s.stages[st.id] = {});
+  return s;
+}
+function loadDraft() {
+  try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY)); return d && d.stages ? d : null; } catch (e) { return null; }
+}
+let saveTimer = 0;
+function saveDraft() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(S)); } catch (e) {} }, 300);
+}
+
+// run info passed in by the game: ?src=game&stage=0&result=died&time=123&level=7&kills=300&weapons=a,b&passives=c
+const RUN = (() => {
+  if (!params.has("stage")) return null;
+  const r = {
+    src: params.get("src") || "", version: params.get("v") || "",
+    stage: STAGES[+params.get("stage")] ? STAGES[+params.get("stage")].id : null,
+    result: params.get("result") || "", time: +params.get("time") || 0, level: +params.get("level") || 0,
+    kills: +params.get("kills") || 0, gold: +params.get("gold") || 0,
+    weapons: (params.get("weapons") || "").split(",").filter(Boolean),
+    passives: (params.get("passives") || "").split(",").filter(Boolean),
+  };
+  if (r.stage) {
+    const st = S.stages[r.stage];
+    if (!st.reached) st.reached = r.result === "victory" ? "cleared" : "played";
+  }
+  return r;
+})();
+
+// ------------------------------------------------------------------ tiny DOM helpers
+const t = k => (T[lang][k] !== undefined ? T[lang][k] : T.en[k]);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null && v !== false) el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return el;
+}
+const nm = (en, he) => (lang === "he" ? he : en);
+
+// bound widgets: get/set a value inside S by path
+function get(path) { return path.split(".").reduce((o, k) => (o ? o[k] : undefined), S); }
+function set(path, value) {
+  const keys = path.split(".");
+  let o = S;
+  keys.slice(0, -1).forEach(k => { o[k] = o[k] || {}; o = o[k]; });
+  if (value === undefined || value === "" || value === null) delete o[keys.at(-1)];
+  else o[keys.at(-1)] = value;
+  saveDraft();
+}
+
+function stars(path, onChange) {
+  const box = h("span", { class: "stars" });
+  const draw = () => {
+    box.replaceChildren();
+    const v = get(path) || 0;
+    for (let i = 1; i <= 5; i++) {
+      box.append(h("button", { type: "button", class: i <= v ? "on" : "", "aria-label": i + " / 5",
+        onclick: () => { set(path, get(path) === i ? undefined : i); draw(); onChange && onChange(); } }, "★"));
+    }
+  };
+  draw();
+  return box;
+}
+function chips(path, opts, onChange) {
+  const box = h("div", { class: "chips" });
+  const draw = () => {
+    box.replaceChildren();
+    for (const [val, label] of Object.entries(opts)) {
+      box.append(h("button", { type: "button", class: "chip" + (get(path) === val ? " on" : ""),
+        onclick: () => { set(path, get(path) === val ? undefined : val); draw(); onChange && onChange(); } }, label));
+    }
+  };
+  draw();
+  return box;
+}
+function text(path, multiline, type) {
+  const el = multiline ? h("textarea", { maxlength: 3000 }) : h("input", { type: type || "text", maxlength: 200 });
+  el.value = get(path) || "";
+  el.addEventListener("input", () => set(path, el.value.trim() ? el.value : undefined));
+  return el;
+}
+function select(path, items) {
+  const el = h("select", {}, h("option", { value: "" }, t("pick")),
+    items.map(([id, en, he]) => h("option", { value: id }, nm(en, he))));
+  el.value = get(path) || "";
+  el.addEventListener("change", () => set(path, el.value || undefined));
+  return el;
+}
+const q = (label, widget, required) => h("div", { class: "q" }, h("div", { class: "label" }, label, required ? h("span", { class: "req" }, " *") : ""), widget);
+const section = (n, title, hint, ...body) => h("section", {}, h("h2", {}, h("span", { class: "num" }, n), title), hint ? h("p", { class: "hint" }, hint) : "", ...body);
+
+// ------------------------------------------------------------------ render
+function render() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  const app = document.getElementById("app");
+  app.replaceChildren();
+  if (sent) return renderThanks(app);
+
+  app.append(h("header", {},
+    h("div", {}, h("div", { class: "logo" }, "JETDELVE"), h("div", { class: "sub" }, t("title"))),
+    h("div", { class: "spacer" }),
+    h("div", { class: "lang" },
+      h("button", { type: "button", class: lang === "en" ? "on" : "", onclick: () => setLang("en") }, "English"),
+      h("button", { type: "button", class: lang === "he" ? "on" : "", onclick: () => setLang("he") }, "עברית"))));
+  app.append(h("p", { class: "intro" }, t("intro"), " ", h("a", { href: "../", target: "_blank" }, t("play") + " ↗")));
+
+  if (RUN && RUN.stage) {
+    const st = STAGES.find(s => s.id === RUN.stage);
+    const mins = Math.floor(RUN.time / 60), secs = String(RUN.time % 60).padStart(2, "0");
+    app.append(h("div", { class: "runbox" }, h("b", {}, t("run_from_game")), " ",
+      `${nm(st.en, st.he)} · ${t(RUN.result) || RUN.result} · ${mins}:${secs} · LV ${RUN.level} · ${RUN.kills} kills`));
+  }
+
+  // 1 about you
+  app.append(section(1, t("s_you"), "",
+    q(t("nick"), text("player.nickname")),
+    q(t("runs"), chips("player.runs", t("runs_opts"))),
+    q(t("device"), chips("player.played_on", t("device_opts"))),
+    q(t("input"), chips("player.input", t("input_opts"))),
+    q(t("genre"), chips("player.genre_experience", t("genre_opts")))));
+
+  // 2 overall
+  const nps = h("div", { class: "nps" });
+  const drawNps = () => {
+    nps.replaceChildren();
+    for (let i = 0; i <= 10; i++) nps.append(h("button", { type: "button", class: get("overall.nps") === i ? "on" : "",
+      onclick: () => { set("overall.nps", get("overall.nps") === i ? undefined : i); drawNps(); } }, String(i)));
+  };
+  drawNps();
+  app.append(section(2, t("s_overall"), "",
+    q(t("overall"), stars("overall.rating"), true),
+    q(t("fun"), stars("overall.fun")),
+    q(t("nps"), h("div", {}, nps, h("div", { class: "nps-legend" }, h("span", {}, t("nps_lo")), h("span", {}, t("nps_hi"))))),
+    q(t("again"), chips("overall.play_again", t("again_opts")))));
+
+  // 3 stages
+  const cards = h("div", { class: "cards" });
+  STAGES.forEach(st => cards.append(stageCard(st)));
+  app.append(section(3, t("s_stages"), t("stages_hint"), cards));
+
+  // 4 weapons
+  const wgrid = h("div", { class: "grid" });
+  WEAPONS.forEach(w => wgrid.append(itemRow(w, "weapons", RUN && RUN.weapons.includes(w[0]))));
+  app.append(section(4, t("s_weapons"), t("weapons_hint"), wgrid,
+    q(t("fav_weapon"), select("weapon.favorite", WEAPONS)),
+    q(t("worst_weapon"), select("weapon.weakest", WEAPONS)),
+    q(t("weapon_comment"), text("weapon.comment", true))));
+
+  // 5 items & progression
+  app.append(section(5, t("s_items"), "",
+    q(t("fav_passive"), select("passive.favorite", PASSIVES)),
+    q(t("worst_passive"), select("passive.least_useful", PASSIVES)),
+    h("div", { class: "rows" },
+      h("div", { class: "row" }, h("div", {}, t("skill_tree")), stars("progression.skill_tree")),
+      h("div", { class: "row" }, h("div", {}, t("loadout")), stars("progression.loadout"))),
+    q(t("gold_pace"), chips("progression.gold_pace", t("gold_opts"))),
+    q(t("understood"), chips("progression.understood", t("understood_opts"))),
+    q(t("prog_comment"), text("progression.comment", true))));
+
+  // 6 mechanics
+  const rows = h("div", { class: "rows" });
+  MECHANICS.forEach(([id, en, he, den, dhe]) => rows.append(h("div", { class: "row" },
+    h("div", {}, nm(en, he), (den || dhe) ? h("div", { class: "d" }, nm(den, dhe)) : ""), stars("mechanics." + id))));
+  app.append(section(6, t("s_mech"), t("mech_hint"), rows, q(t("perf"), chips("performance", t("perf_opts")))));
+
+  // 7 open questions
+  app.append(section(7, t("s_open"), "",
+    q(t("best"), text("open.best", true)),
+    q(t("worst"), text("open.frustrating", true)),
+    q(t("add"), text("open.add_or_change", true)),
+    q(t("bugs"), text("open.bugs", true)),
+    q(t("contact"), text("contact", false, "email")),
+    h("div", { class: "honey", "aria-hidden": "true" }, h("input", { type: "text", id: "website", tabindex: "-1", autocomplete: "off" }))));
+
+  const msg = h("span", { class: "msg", id: "msg" });
+  const btn = h("button", { type: "button", class: "btn", id: "send", onclick: submit }, t("submit"));
+  app.append(h("div", { class: "submit" }, btn, msg,
+    h("span", { class: "spacer" }),
+    h("span", { class: "saved" }, t("draft")),
+    h("button", { type: "button", class: "btn ghost", onclick: () => { if (confirm(t("clear_draft") + "?")) { S = freshState(); localStorage.removeItem(DRAFT_KEY); render(); } } }, t("clear_draft"))));
+}
+
+function stageCard(st) {
+  const path = "stages." + st.id;
+  const card = h("div", { class: "card" + (RUN && RUN.stage === st.id ? " cur" : "") });
+  const body = h("div", {});
+  const drawBody = () => {
+    body.replaceChildren();
+    const r = get(path + ".reached");
+    if (!r || r === "not_reached") return;
+    body.append(
+      q(t("difficulty"), chips(path + ".difficulty", t("diff_opts"))),
+      h("div", { class: "rows" },
+        h("div", { class: "row" }, h("div", {}, t("stage_fun")), stars(path + ".fun")),
+        h("div", { class: "row" }, h("div", {}, t("looks")), stars(path + ".looks")),
+        r === "cleared" || get(path + ".boss") ? h("div", { class: "row" }, h("div", {}, t("boss") + " — " + nm(st.boss_en, st.boss_he)), stars(path + ".boss")) : ""),
+      q(t("length"), chips(path + ".length", t("length_opts"))),
+      q(t("stage_comment"), text(path + ".comment", true)));
+  };
+  card.append(
+    h("div", { class: "card-head" }, h("img", { src: ICON(st.icon), alt: "" }),
+      h("div", {}, h("h3", {}, nm(st.en, st.he), RUN && RUN.stage === st.id ? h("span", { class: "badge" }, t("run_title")) : ""),
+        h("div", { class: "meta" }, t("boss_label") + ": " + nm(st.boss_en, st.boss_he)))),
+    q(t("reached"), chips(path + ".reached", t("reached_opts"), drawBody)),
+    body);
+  drawBody();
+  return card;
+}
+
+function itemRow([id, en, he], group, used) {
+  const path = group + "." + id;
+  const row = h("div", { class: "item" + (used ? " used" : "") });
+  const right = h("div", {});
+  const draw = () => {
+    right.replaceChildren();
+    const skipped = get(path) === "untried";
+    right.append(
+      h("div", { class: "name" }, nm(en, he), used ? h("span", { class: "badge" }, t("used_run")) : ""),
+      skipped ? "" : stars(path, draw),
+      " ",
+      h("button", { type: "button", class: "skip" + (skipped ? " on" : ""),
+        onclick: () => { set(path, skipped ? undefined : "untried"); draw(); } }, t("didnt_try")));
+  };
+  draw();
+  row.append(h("img", { src: ICON(id), alt: "" }), right);
+  return row;
+}
+
+function renderThanks(app) {
+  app.append(h("div", { class: "thanks" },
+    h("div", { class: "logo" }, t("thanks_title")),
+    h("p", {}, t("thanks_text")),
+    h("div", { class: "submit", style: "justify-content:center" },
+      h("a", { href: "../" }, h("button", { type: "button", class: "btn" }, t("play_again"))),
+      h("button", { type: "button", class: "btn ghost", onclick: () => { sent = false; S = freshState(); render(); scrollTo(0, 0); } }, t("another")))));
+}
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem("jetdelve_lang", l); } catch (e) {}
+  render();
+}
+
+async function submit() {
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("send");
+  msg.className = "msg";
+  if (!get("overall.rating")) {
+    msg.textContent = t("need_overall");
+    msg.className = "msg err";
+    document.querySelectorAll("section")[1].scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  const payload = Object.assign({}, S, {
+    form_version: 1,
+    lang,
+    duration_sec: Math.round((Date.now() - startedAt) / 1000),
+    run: RUN,
+    client: {
+      screen: `${screen.width}x${screen.height}`, viewport: `${innerWidth}x${innerHeight}`,
+      language: navigator.language, touch: "ontouchstart" in window,
+    },
+    website: document.getElementById("website").value,
+  });
+  btn.disabled = true;
+  btn.textContent = t("sending");
+  try {
+    const res = await fetch("../api/feedback", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    });
+    if (res.status === 429) throw new Error("rate");
+    if (!res.ok) throw new Error("http");
+    localStorage.removeItem(DRAFT_KEY);
+    sent = true;
+    render();
+    scrollTo(0, 0);
+  } catch (e) {
+    msg.textContent = e.message === "rate" ? t("rate") : t("error");
+    msg.className = "msg err";
+    btn.disabled = false;
+    btn.textContent = t("submit");
+  }
+}
+
+render();
+</script>
+</body>
+</html>
