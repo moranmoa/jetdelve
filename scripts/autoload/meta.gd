@@ -18,7 +18,7 @@ var endless_mode := false
 var tutorial_done := false
 var endless_best := {}  # stage index (string) -> best boss wave cleared
 var endless_x4 := {}  # stage index (string) -> true once an 8-boss wave was cleared there
-var settings := {"master": 0.5, "music": 0.6, "sfx": 0.8, "fullscreen": false, "shake": true, "numbers": true, "volume_v2": true, "minimap": true}
+var settings := {"master": 0.3,"music": 0.6, "sfx": 0.8, "fullscreen": false, "shake": true, "numbers": true, "volume_v2": true, "minimap": true}
 
 ## filled by Game when a run ends, read by the results screen
 var last_run := {}
