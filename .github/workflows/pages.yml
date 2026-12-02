@@ -53,8 +53,8 @@ jobs:
           ~/godot/godot --headless --path . --import
           ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
           test -f build/web/index.pck
-          # Discord Activity support: the bundled SDK loaded by the page's head_include
-          cp web/discord-sdk.js build/web/
+          # Discord Activity support (the SDK loaded by head_include) and the legal pages
+          cp web/discord-sdk.js web/terms.html web/privacy.html web/legal.css build/web/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
