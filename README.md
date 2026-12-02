@@ -4,13 +4,16 @@ A pixel-art **survivor-like** played in a **destructible Terraria-style world** 
 Godot 4.7, GDScript. Full design notes are in [GAME_DESIGN.md](GAME_DESIGN.md).
 
 ## Play it
-**In the browser:** https://moranmoa.github.io/jetdelve/
+**In the browser:** https://jetdelve.abecassis.vip/
 
 Every push to `main` exports the Web preset and publishes it to GitHub Pages
-(`.github/workflows/pages.yml`), so the link always has the latest version.
+(`.github/workflows/pages.yml`), so the link always has the latest version. The custom domain is a
+Cloudflare `CNAME` record (DNS only) pointing `jetdelve` to `moranmoa.github.io`; the old
+`moranmoa.github.io/jetdelve/` address redirects to it. Terms of Service and Privacy Policy pages
+(`web/terms.html`, `web/privacy.html`) are published next to the game.
 
 **In Discord:** the same build runs as a Discord Activity (app *Jetdelve*, ID `1577614661224759399`).
-In the Developer Portal the root URL mapping points `/` to `moranmoa.github.io/jetdelve`. The Web
+In the Developer Portal the root URL mapping points `/` to `jetdelve.abecassis.vip`. The Web
 preset's `head_include` loads `web/discord-sdk.js` (Discord's Embedded App SDK 2.5.0, bundled into
 one file) only when Discord opens the page, and tells Discord the game is ready. The app icon is
 `discord/app_icon_1024.png`.
@@ -136,8 +139,9 @@ browser. Stop it with `docker compose down`. The containers restart on their own
 GIVE FEEDBACK and RATE THIS RUN buttons are hidden. To bring them back, set
 `FEEDBACK_ENABLED := true` in `scripts/autoload/db.gd` and run the Docker setup above.
 
-- **Survey:** https://jetdelve.abecassis.vip/feedback/ (English / Hebrew). The page is
-  `docker/feedback/index.html`.
+- **Survey:** http://localhost:8193/feedback/ while Docker runs (English / Hebrew). The page is
+  `docker/feedback/index.html`. `jetdelve.abecassis.vip` now points to GitHub Pages, so a public
+  survey needs its own subdomain, and `DB.FEEDBACK_URL` must be changed to match.
 - **In the game:** the main menu has **GIVE FEEDBACK**. The results screen has **RATE THIS RUN**,
   which pre-fills the stage, result, time, level and weapons from that run.
 - **Where answers go:** each submission is saved as one JSON file in `reviews/`, written by the
