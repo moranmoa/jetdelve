@@ -373,6 +373,9 @@ const SKILLS := {
 # ------------------------------------------------------------------ FEEDBACK
 const VERSION := "1.0"
 const FEEDBACK_URL := "https://jetdelve.abecassis.vip/feedback/"
+## Hides GIVE FEEDBACK and RATE THIS RUN while the survey is offline (the game is on GitHub Pages,
+## which can't run the feedback API).
+const FEEDBACK_ENABLED := false
 
 
 ## Survey link. On the web build it stays on whatever site is hosting the game.

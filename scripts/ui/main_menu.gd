@@ -35,7 +35,8 @@ func _ready() -> void:
 	_menu.add_child(UIKit.button("TUTORIAL", _tutorial, Vector2(120, 18)))
 	_menu.add_child(UIKit.button("HOW TO PLAY", _how_to, Vector2(120, 18)))
 	_menu.add_child(UIKit.button("SETTINGS", _settings, Vector2(120, 18)))
-	_menu.add_child(UIKit.button("GIVE FEEDBACK", func(): OS.shell_open(DB.feedback_url()), Vector2(120, 18)))
+	if DB.FEEDBACK_ENABLED:
+		_menu.add_child(UIKit.button("GIVE FEEDBACK", func(): OS.shell_open(DB.feedback_url()), Vector2(120, 18)))
 	if not OS.has_feature("web"):  # browsers can't close the tab from the game
 		_menu.add_child(UIKit.button("QUIT", func(): get_tree().quit(), Vector2(120, 18)))
 

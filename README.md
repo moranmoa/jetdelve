@@ -3,6 +3,12 @@
 A pixel-art **survivor-like** played in a **destructible Terraria-style world** with a **jetpack**.
 Godot 4.7, GDScript. Full design notes are in [GAME_DESIGN.md](GAME_DESIGN.md).
 
+## Play it
+**In the browser:** https://moranmoa.github.io/jetdelve/
+
+Every push to `main` exports the Web preset and publishes it to GitHub Pages
+(`.github/workflows/pages.yml`), so the link always has the latest version.
+
 ## Run it
 Open the folder in Godot 4.7 and press **F5**. You can also run it from a terminal in the project
 folder. The commands below use `godot` for the Godot executable; replace it with your own path
@@ -120,6 +126,10 @@ docker compose up -d
 browser. Stop it with `docker compose down`. The containers restart on their own whenever Docker Desktop runs.
 
 ### Tester feedback
+**Turned off for now.** The game is on GitHub Pages, which can't run the feedback API, so the
+GIVE FEEDBACK and RATE THIS RUN buttons are hidden. To bring them back, set
+`FEEDBACK_ENABLED := true` in `scripts/autoload/db.gd` and run the Docker setup above.
+
 - **Survey:** https://jetdelve.abecassis.vip/feedback/ (English / Hebrew). The page is
   `docker/feedback/index.html`.
 - **In the game:** the main menu has **GIVE FEEDBACK**. The results screen has **RATE THIS RUN**,

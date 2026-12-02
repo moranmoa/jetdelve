@@ -82,9 +82,10 @@ func _ready() -> void:
 	v.add_child(btns)
 	btns.add_child(UIKit.button("BACK TO BASE", _to_base, Vector2(130, 20)))
 	btns.add_child(UIKit.button("RETRY", _retry, Vector2(100, 20)))
-	var fb := UIKit.button("RATE THIS RUN", func(): OS.shell_open(DB.feedback_url(Meta.last_run)), Vector2(120, 20))
-	fb.add_theme_color_override("font_color", UIKit.C_ACCENT_2)
-	btns.add_child(fb)
+	if DB.FEEDBACK_ENABLED:
+		var fb := UIKit.button("RATE THIS RUN", func(): OS.shell_open(DB.feedback_url(Meta.last_run)), Vector2(120, 20))
+		fb.add_theme_color_override("font_color", UIKit.C_ACCENT_2)
+		btns.add_child(fb)
 	if victory and r.stage + 1 < DB.STAGES.size():
 		v.add_child(UIKit.label("NEW STAGE UNLOCKED: " + String(DB.STAGES[r.stage + 1].name).to_upper(), 8, UIKit.C_GOOD, HORIZONTAL_ALIGNMENT_CENTER))
 	v.add_child(UIKit.label("BANK: %d GOLD - SPEND IT IN THE SKILL TREE" % Meta.gold, 8, UIKit.C_ACCENT, HORIZONTAL_ALIGNMENT_CENTER))
